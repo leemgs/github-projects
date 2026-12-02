@@ -5,8 +5,8 @@
     "homepage": "https://leemgs.github.io/ai-society-lab/",
     "html_url": "https://github.com/leemgs/ai-society-lab",
     "language": "HTML",
-    "pushed_at": "2025-12-09T04:25:52Z",
-    "updated_at": "2025-12-09T04:28:52Z"
+    "pushed_at": "2026-09-04T09:52:39Z",
+    "updated_at": "2026-09-04T09:58:15Z"
   },
   {
     "name": "ai-usage",
@@ -14,8 +14,8 @@
     "homepage": "https://leemgs.github.io/ai-usage/",
     "html_url": "https://github.com/leemgs/ai-usage",
     "language": "JavaScript",
-    "pushed_at": "2026-08-18T10:56:38Z",
-    "updated_at": "2026-08-18T10:56:46Z"
+    "pushed_at": "2026-09-04T16:22:01Z",
+    "updated_at": "2026-09-04T16:22:05Z"
   },
   {
     "name": "bucket-list",
@@ -23,8 +23,8 @@
     "homepage": "https://leemgs.github.io/bucket-list/",
     "html_url": "https://github.com/leemgs/bucket-list",
     "language": "HTML",
-    "pushed_at": "2026-08-12T23:09:56Z",
-    "updated_at": "2026-08-12T23:10:00Z"
+    "pushed_at": "2026-11-23T07:55:16Z",
+    "updated_at": "2026-09-03T09:48:55Z"
   },
   {
     "name": "conference_field",
@@ -32,26 +32,35 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-08-22T18:22:28Z",
-    "updated_at": "2026-08-22T18:22:35Z"
+    "pushed_at": "2026-12-01T08:18:56Z",
+    "updated_at": "2026-11-12T00:58:46Z"
   },
   {
-    "name": "conference_kiise",
+    "name": "github-grammar",
     "has_pages": true,
-    "homepage": "https://leemgs.github.io/conference_kiise/",
-    "html_url": "https://github.com/leemgs/conference_kiise",
-    "language": "Python",
-    "pushed_at": "2026-08-21T09:28:39Z",
-    "updated_at": "2026-08-21T09:31:19Z"
+    "homepage": "",
+    "html_url": "https://github.com/leemgs/github-grammar",
+    "language": "Shell",
+    "pushed_at": "2020-02-27T04:48:32Z",
+    "updated_at": "2020-02-27T04:48:35Z"
   },
   {
     "name": "github-projects",
     "has_pages": true,
-    "homepage": null,
+    "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
-    "language": null,
-    "pushed_at": "2026-08-23T00:59:55Z",
-    "updated_at": "2026-08-23T01:00:15Z"
+    "language": "Python",
+    "pushed_at": "2026-12-02T02:40:31Z",
+    "updated_at": "2026-09-11T05:07:23Z"
+  },
+  {
+    "name": "mercucys-bluetooth-5.4-nano-usb-adaptor-ma530",
+    "has_pages": true,
+    "homepage": null,
+    "html_url": "https://github.com/leemgs/mercucys-bluetooth-5.4-nano-usb-adaptor-ma530",
+    "language": "Shell",
+    "pushed_at": "2026-09-05T08:57:58Z",
+    "updated_at": "2026-09-05T08:58:01Z"
   },
   {
     "name": "mymemo",
@@ -59,8 +68,8 @@
     "homepage": "https://leemgs.github.io/mymemo/",
     "html_url": "https://github.com/leemgs/mymemo",
     "language": "JavaScript",
-    "pushed_at": "2026-08-22T09:04:05Z",
-    "updated_at": "2026-08-22T09:04:19Z"
+    "pushed_at": "2026-11-23T07:59:51Z",
+    "updated_at": "2026-10-08T01:45:43Z"
   },
   {
     "name": "myoci",
@@ -68,8 +77,44 @@
     "homepage": "https://myoci.mooo.com/",
     "html_url": "https://github.com/leemgs/myoci",
     "language": "Shell",
-    "pushed_at": "2026-08-18T10:48:33Z",
-    "updated_at": "2026-08-18T10:50:52Z"
+    "pushed_at": "2026-10-05T03:24:10Z",
+    "updated_at": "2026-10-05T03:24:15Z"
+  },
+  {
+    "name": "pension",
+    "has_pages": true,
+    "homepage": null,
+    "html_url": "https://github.com/leemgs/pension",
+    "language": "JavaScript",
+    "pushed_at": "2026-12-02T00:59:08Z",
+    "updated_at": "2026-11-24T12:29:57Z"
+  },
+  {
+    "name": "photorama",
+    "has_pages": true,
+    "homepage": "https://leemgs.github.io/photorama/",
+    "html_url": "https://github.com/leemgs/photorama",
+    "language": "JavaScript",
+    "pushed_at": "2023-12-16T04:08:38Z",
+    "updated_at": "2023-12-16T03:03:00Z"
+  },
+  {
+    "name": "samsung-substandard",
+    "has_pages": true,
+    "homepage": "https://leemgs.github.io/samsung-substandard/",
+    "html_url": "https://github.com/leemgs/samsung-substandard",
+    "language": "Python",
+    "pushed_at": "2026-12-01T22:34:36Z",
+    "updated_at": "2026-11-16T23:06:36Z"
+  },
+  {
+    "name": "semmelweis-pharm",
+    "has_pages": true,
+    "homepage": "https://leemgs.github.io/semmelweis-pharm/",
+    "html_url": "https://github.com/leemgs/semmelweis-pharm",
+    "language": null,
+    "pushed_at": "2026-11-24T03:34:34Z",
+    "updated_at": "2026-08-24T23:10:51Z"
   },
   {
     "name": "stock-alert",
@@ -77,17 +122,17 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-08-22T22:20:37Z",
-    "updated_at": "2026-08-22T22:20:40Z"
+    "pushed_at": "2026-12-01T10:24:44Z",
+    "updated_at": "2026-11-12T16:47:36Z"
   },
   {
     "name": "stock-quant-trader-kis",
     "has_pages": true,
-    "homepage": "https://leemgs.github.io/stock-quant-trader-kis/",
+    "homepage": "http://leemgs.mooo.com:8501/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-08-23T00:27:10Z",
-    "updated_at": "2026-08-23T00:27:33Z"
+    "pushed_at": "2026-12-01T07:56:20Z",
+    "updated_at": "2026-11-12T15:01:24Z"
   },
   {
     "name": "truthprint",
@@ -95,8 +140,8 @@
     "homepage": "https://leemgs.github.io/truthprint/",
     "html_url": "https://github.com/leemgs/truthprint",
     "language": "TeX",
-    "pushed_at": "2026-07-24T08:07:52Z",
-    "updated_at": "2026-07-24T08:08:31Z"
+    "pushed_at": "2026-11-14T07:51:01Z",
+    "updated_at": "2026-11-11T04:37:23Z"
   },
   {
     "name": "used-notifier",
@@ -104,8 +149,8 @@
     "homepage": "https://leemgs.github.io/used-notifier/",
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
-    "pushed_at": "2026-08-18T11:11:54Z",
-    "updated_at": "2026-08-18T11:12:09Z"
+    "pushed_at": "2026-12-01T06:42:22Z",
+    "updated_at": "2026-11-11T16:57:21Z"
   },
   {
     "name": "web-ssh",
@@ -113,8 +158,8 @@
     "homepage": "https://leemgs.github.io/web-ssh/",
     "html_url": "https://github.com/leemgs/web-ssh",
     "language": null,
-    "pushed_at": "2026-08-21T01:38:23Z",
-    "updated_at": "2026-08-21T01:38:27Z"
+    "pushed_at": "2026-08-26T14:22:31Z",
+    "updated_at": "2026-08-26T14:39:12Z"
   },
   {
     "name": "webinar",
@@ -122,17 +167,17 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-08-22T23:36:50Z",
-    "updated_at": "2026-08-22T23:36:56Z"
+    "pushed_at": "2026-12-01T11:52:47Z",
+    "updated_at": "2026-11-12T04:55:56Z"
   },
   {
     "name": "weekend-farm",
     "has_pages": true,
-    "homepage": null,
+    "homepage": "https://leemgs.github.io/weekend-farm/",
     "html_url": "https://github.com/leemgs/weekend-farm",
     "language": null,
-    "pushed_at": "2026-08-23T00:56:07Z",
-    "updated_at": "2026-08-23T00:56:53Z"
+    "pushed_at": "2026-11-23T22:24:04Z",
+    "updated_at": "2026-09-26T13:48:43Z"
   },
   {
     "name": "with-people",
@@ -140,7 +185,16 @@
     "homepage": "https://leemgs.github.io/with-people/",
     "html_url": "https://github.com/leemgs/with-people",
     "language": "Python",
-    "pushed_at": "2026-08-21T06:43:40Z",
-    "updated_at": "2026-08-21T06:44:19Z"
+    "pushed_at": "2026-10-15T14:47:28Z",
+    "updated_at": "2026-10-15T14:47:33Z"
+  },
+  {
+    "name": "workspace",
+    "has_pages": true,
+    "homepage": null,
+    "html_url": "https://github.com/leemgs/workspace",
+    "language": null,
+    "pushed_at": "2018-07-06T02:20:30Z",
+    "updated_at": "2018-07-06T02:20:31Z"
   }
 ]
