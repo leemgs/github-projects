@@ -116,6 +116,23 @@ set of targets used by the bulk updater. Each entry's `html_url` determines the
 `owner/repo` that gets updated, so keep that field accurate when adding or
 removing projects.
 
+### Automatic refresh (GitHub Actions)
+
+`index.html` reads the live repository list from the GitHub API in the visitor's
+browser and only falls back to `projects.json` if that fails (rate limit,
+timeout). To keep the fallback from going stale, the
+[`Refresh project list`](.github/workflows/update-projects.yml) workflow runs
+**daily at 03:17 UTC** (and on demand via *Actions → Refresh project list → Run
+workflow*). It runs `tools/update_projects_json.py`, which lists the owner's
+public repos with GitHub Pages enabled; if the list changed it commits
+`docs/projects.json` and requests a Pages build so the site redeploys.
+
+- Scheduled workflows run only from the **default branch (`main`)**.
+- GitHub disables scheduled workflows after 60 days without repository
+  activity; re-enable it from the Actions tab if that happens.
+- Check it at <https://github.com/leemgs/github-projects/actions>: a green run
+  with "No change" in the first step means the list is already current.
+
 ---
 
 <a name="한국어"></a>
@@ -175,6 +192,16 @@ python3 bulk_update_gmail_secret.py             # 기존 저장소만 갱신
 
 <https://github.com/settings/tokens> 에서 발급하며, 변경 대상 저장소의 관리자여야
 합니다.
+
+### 프로젝트 목록 자동 갱신 (GitHub Actions)
+
+홈페이지는 방문자 브라우저에서 GitHub API로 최신 목록을 먼저 불러오고, 실패하면
+`docs/projects.json`을 대신 사용합니다. 이 대체 목록이 오래되지 않도록
+[`Refresh project list`](.github/workflows/update-projects.yml) 워크플로가
+**매일 03:17 UTC**(수동 실행도 가능: *Actions → Refresh project list → Run
+workflow*)에 실행되어 GitHub Pages가 켜진 공개 저장소 목록을 다시 만들고, 변경이
+있으면 `projects.json`을 커밋한 뒤 Pages 재배포를 요청합니다. 스케줄 워크플로는
+**기본 브랜치(`main`)** 에서만 실행됩니다.
 
 ### ⚠️ 보안
 

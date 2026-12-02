@@ -1,0 +1,49 @@
+name: Refresh project list
+
+# Keeps docs/projects.json (the homepage's fallback list, also used by the bulk
+# secret updater) in sync with the repositories that have GitHub Pages enabled,
+# then redeploys the site. index.html already reads the live API first; this
+# covers visitors whose browser is rate-limited or offline from the API.
+on:
+  schedule:
+    - cron: "17 3 * * *" # daily, 03:17 UTC (schedule only runs on the default branch)
+  workflow_dispatch: # manual "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write # commit the refreshed projects.json
+  pages: write # request a Pages build after the commit
+
+concurrency:
+  group: refresh-projects
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Regenerate docs/projects.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OWNER: ${{ github.repository_owner }}
+          SELF_REPO: ${{ github.event.repository.name }}
+        run: python3 tools/update_projects_json.py --owner "$OWNER" --self-repo "$SELF_REPO" --output docs/projects.json
+
+      - name: Commit and redeploy if the list changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- docs/projects.json; then
+            echo "projects.json is up to date; nothing to deploy."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/projects.json
+          git commit -m "chore: refresh projects.json"
+          git push
+          # A push made with GITHUB_TOKEN may not start a Pages build on its own.
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" \
+            || echo "::warning::Could not request a Pages build; the push may already have started one."
