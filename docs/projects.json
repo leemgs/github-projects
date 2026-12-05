@@ -9,15 +9,6 @@
     "updated_at": "2026-09-04T09:58:15Z"
   },
   {
-    "name": "ai-usage",
-    "has_pages": true,
-    "homepage": "https://leemgs.github.io/ai-usage/",
-    "html_url": "https://github.com/leemgs/ai-usage",
-    "language": "JavaScript",
-    "pushed_at": "2026-09-04T16:22:01Z",
-    "updated_at": "2026-09-04T16:22:05Z"
-  },
-  {
     "name": "bucket-list",
     "has_pages": true,
     "homepage": "https://leemgs.github.io/bucket-list/",
@@ -32,7 +23,7 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-03T19:15:36Z",
+    "pushed_at": "2026-12-05T00:31:02Z",
     "updated_at": "2026-11-12T00:58:46Z"
   },
   {
@@ -59,7 +50,7 @@
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-03T02:16:22Z",
+    "pushed_at": "2026-12-04T04:17:09Z",
     "updated_at": "2026-09-11T05:07:23Z"
   },
   {
@@ -86,7 +77,7 @@
     "homepage": "https://leemgs.github.io/mymemo/",
     "html_url": "https://github.com/leemgs/mymemo",
     "language": "JavaScript",
-    "pushed_at": "2026-11-23T07:59:51Z",
+    "pushed_at": "2026-12-04T05:46:57Z",
     "updated_at": "2026-10-08T01:45:43Z"
   },
   {
@@ -104,7 +95,7 @@
     "homepage": "https://leemgs.github.io/pension/",
     "html_url": "https://github.com/leemgs/pension",
     "language": "JavaScript",
-    "pushed_at": "2026-12-04T04:04:49Z",
+    "pushed_at": "2026-12-04T07:49:01Z",
     "updated_at": "2026-12-04T00:19:46Z"
   },
   {
@@ -122,7 +113,7 @@
     "homepage": "https://leemgs.github.io/samsung-substandard/",
     "html_url": "https://github.com/leemgs/samsung-substandard",
     "language": "Python",
-    "pushed_at": "2026-12-04T04:09:31Z",
+    "pushed_at": "2026-12-04T05:11:25Z",
     "updated_at": "2026-11-16T23:06:36Z"
   },
   {
@@ -140,7 +131,7 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-03T21:21:13Z",
+    "pushed_at": "2026-12-05T03:21:22Z",
     "updated_at": "2026-11-12T16:47:36Z"
   },
   {
@@ -149,7 +140,7 @@
     "homepage": "http://leemgs.mooo.com:8501/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-03T05:41:24Z",
+    "pushed_at": "2026-12-05T09:52:22Z",
     "updated_at": "2026-11-12T15:01:24Z"
   },
   {
@@ -158,7 +149,7 @@
     "homepage": "https://leemgs.github.io/truthprint/",
     "html_url": "https://github.com/leemgs/truthprint",
     "language": "TeX",
-    "pushed_at": "2026-12-03T08:24:33Z",
+    "pushed_at": "2026-12-04T11:40:29Z",
     "updated_at": "2026-11-11T04:37:23Z"
   },
   {
@@ -167,7 +158,7 @@
     "homepage": "https://leemgs.github.io/used-notifier/",
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
-    "pushed_at": "2026-12-01T06:42:22Z",
+    "pushed_at": "2026-12-05T03:45:17Z",
     "updated_at": "2026-11-11T16:57:21Z"
   },
   {
@@ -176,7 +167,7 @@
     "homepage": "https://leemgs.github.io/web-ssh/",
     "html_url": "https://github.com/leemgs/web-ssh",
     "language": null,
-    "pushed_at": "2026-08-26T14:22:31Z",
+    "pushed_at": "2026-12-04T05:52:10Z",
     "updated_at": "2026-08-26T14:39:12Z"
   },
   {
@@ -185,7 +176,7 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-03T22:14:55Z",
+    "pushed_at": "2026-12-05T04:24:00Z",
     "updated_at": "2026-11-12T04:55:56Z"
   },
   {
