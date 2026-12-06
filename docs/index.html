@@ -157,6 +157,24 @@
       background: #fff;
       color: #173a67;
     }
+    /* ---- Repository "About" tooltip (shown on the GitHub icon) ---- */
+    .repo-tip {
+      position: fixed;
+      z-index: 100;
+      max-width: min(320px, calc(100vw - 16px));
+      padding: .6rem .8rem;
+      border-radius: 10px;
+      background: #0f213e;
+      color: #eaf1fb;
+      font-size: .88rem;
+      line-height: 1.45;
+      box-shadow: 0 10px 28px rgba(6, 16, 33, .35);
+      pointer-events: none;
+      overflow-wrap: anywhere;
+    }
+    .repo-tip[hidden] { display: none; }
+    .repo-tip strong { display: block; margin-bottom: .2rem; color: #fff; font-size: .8rem; letter-spacing: .02em; opacity: .75; }
+    .repo-tip .repo-tip-empty { font-style: italic; opacity: .7; }
     @media (max-width: 620px) {
       .topbar-inner { flex-wrap: wrap; gap: .5rem; }
       .brand-name { font-size: .95rem; }
@@ -209,8 +227,10 @@
       <a href="https://github.com/leemgs/github-projects">github.com/leemgs/github-projects</a>
     </footer>
   </main>
+  <div id="repo-tip" class="repo-tip" role="tooltip" hidden></div>
   <script>
     const projects = document.querySelector('#projects');
+    const repoTip = document.querySelector('#repo-tip');
     const status = document.querySelector('#status');
     const search = document.querySelector('#project-search');
     const languageButtons = document.querySelectorAll('[data-language]');
@@ -229,6 +249,7 @@
         updated: 'Updated',
         unspecified: 'Not specified',
         count: count => `${count} published project${count === 1 ? '' : 's'}`,
+        noAbout: 'No description provided.',
         noProjects: 'No separately published project was found.',
         matches: count => `${count} matching project${count === 1 ? '' : 's'}`,
         loadError: 'The project list could not be loaded. <a href="https://github.com/leemgs?tab=repositories">Browse the repositories on GitHub</a>.',
@@ -247,6 +268,7 @@
         updated: '최종 수정',
         unspecified: '미지정',
         count: count => `공개 프로젝트 ${count}개`,
+        noAbout: '등록된 설명이 없습니다.',
         noProjects: '별도로 공개된 프로젝트가 없습니다.',
         matches: count => `검색 결과 ${count}개`,
         loadError: '프로젝트 목록을 불러올 수 없습니다. <a href="https://github.com/leemgs?tab=repositories">GitHub에서 저장소 보기</a>.',
@@ -271,7 +293,35 @@
         console.error(error);
       });
 
+    function showRepoTip(anchor) {
+      const text = translations[currentLanguage];
+      const title = document.createElement('strong');
+      title.textContent = anchor.dataset.name;
+      const body = document.createElement('span');
+      body.textContent = anchor.dataset.about || text.noAbout;
+      if (!anchor.dataset.about) body.className = 'repo-tip-empty';
+      repoTip.replaceChildren(title, body);
+      repoTip.hidden = false;
+      anchor.setAttribute('aria-describedby', 'repo-tip');
+      const margin = 8;
+      const a = anchor.getBoundingClientRect();
+      const t = repoTip.getBoundingClientRect();
+      let top = a.bottom + margin;
+      if (top + t.height > window.innerHeight - margin && a.top - margin - t.height > margin) {
+        top = a.top - margin - t.height;
+      }
+      const left = Math.max(margin, Math.min(a.right - t.width, window.innerWidth - t.width - margin));
+      repoTip.style.top = `${top}px`;
+      repoTip.style.left = `${left}px`;
+    }
+
+    function hideRepoTip() {
+      repoTip.hidden = true;
+    }
+    window.addEventListener('scroll', hideRepoTip, {passive: true});
+
     function renderProjects() {
+      hideRepoTip();
       const text = translations[currentLanguage];
       projects.replaceChildren();
       status.textContent = loadedRepositories.length
@@ -304,8 +354,14 @@
         repoLink.href = repo.html_url;
         repoLink.target = '_blank';
         repoLink.rel = 'noopener';
-        repoLink.title = `${repo.name} GitHub repository`;
-        repoLink.setAttribute('aria-label', `${repo.name} GitHub repository`);
+        const about = (repo.description || '').trim();
+        repoLink.dataset.name = repo.name;
+        repoLink.dataset.about = about;
+        repoLink.setAttribute('aria-label', `${repo.name} GitHub repository` + (about ? `: ${about}` : ''));
+        repoLink.addEventListener('mouseenter', () => showRepoTip(repoLink));
+        repoLink.addEventListener('focus', () => showRepoTip(repoLink));
+        repoLink.addEventListener('mouseleave', hideRepoTip);
+        repoLink.addEventListener('blur', hideRepoTip);
         const repoIcon = document.createElement('img');
         repoIcon.src = '/github-mark.svg';
         repoIcon.alt = '';

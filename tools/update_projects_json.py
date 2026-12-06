@@ -29,7 +29,7 @@ import urllib.request
 from pathlib import Path
 
 API_ROOT = "https://api.github.com"
-FIELDS = ("name", "has_pages", "homepage", "html_url", "language", "pushed_at", "updated_at")
+FIELDS = ("name", "description", "has_pages", "homepage", "html_url", "language", "pushed_at", "updated_at")
 TIMESTAMPS = ("pushed_at", "updated_at")
 
 
