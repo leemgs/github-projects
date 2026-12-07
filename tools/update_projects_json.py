@@ -90,7 +90,7 @@ def main(argv: list[str]) -> int:
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
     try:
         projects = build_projects(fetch_repos(args.owner, token), args.owner)
-    except (urllib.error.URLError, ValueError) as exc:
+    except (OSError, ValueError) as exc:  # URLError, timeouts and resets are all OSError
         print(f"ERROR: could not fetch repositories: {exc}", file=sys.stderr)
         return 1
 

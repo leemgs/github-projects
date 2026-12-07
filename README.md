@@ -19,10 +19,14 @@ docs/
   index.html       # the project listing page (GitHub Pages root)
   secrets.html     # browser-based bulk secret updater (no console needed)
   projects.json    # bundled repository list, also the source of truth for targets
+  vendor/libsodium/  # self-hosted libsodium.js used by secrets.html (see its README)
 tools/
   bulk_update_gmail_secret.py      # Python CLI (self-contained, needs PyNaCl)
   bulk_update_gmail_secret_gh.sh   # gh-CLI alternative
+  update_projects_json.py          # regenerates docs/projects.json (run by the workflow)
   requirements.txt / .env.example / README.md
+.github/workflows/
+  update-projects.yml              # daily refresh of projects.json + Pages redeploy
 ```
 
 ---
@@ -57,10 +61,13 @@ A progress bar and per-repo log show `updated` / `created` / `skipped` /
 
 **How it works technically.** GitHub's REST API supports CORS, so the browser
 calls it directly. For each repo the page does
-`GET /repos/{owner}/{repo}/actions/secrets/GMAIL_APP_PASSWORD` (200 = present,
-404 = not set), fetches the repo public key, encrypts the value with
-[libsodium](https://github.com/jedisct1/libsodium.js) loaded from a CDN, then
-`PUT`s the encrypted value. No server, no build step.
+`GET /repos/{owner}/{repo}/actions/secrets/GMAIL_APP_PASSWORD` (200 = present;
+404 = not set **only if** `GET /repos/{owner}/{repo}` shows the token can write to
+the repo, otherwise the repo is reported as `failed` so it is never silently
+skipped with its old password), fetches the repo public key, encrypts the value
+with [libsodium](https://github.com/jedisct1/libsodium.js) (self-hosted in
+`docs/vendor/libsodium/`, no third-party script runs on the page), then `PUT`s
+the encrypted value. No server, no build step.
 
 ### Option 2 — From the command line
 
@@ -169,7 +176,8 @@ public repos with GitHub Pages enabled; if the list changed it commits
 
 **동작 원리.** GitHub REST API는 CORS를 지원하므로 브라우저에서 직접 호출합니다.
 저장소마다 `GET .../actions/secrets/GMAIL_APP_PASSWORD`(200=있음, 404=없음)로
-확인하고, 공개키를 받아 libsodium sealed box로 값을 암호화한 뒤 `PUT`으로
+확인하되, 404일 때는 토큰이 해당 저장소에 쓸 수 있는지도 확인해 접근 불가 저장소를
+"없음"으로 오인해 건너뛰지 않고 `실패`로 보고합니다. 그다음 공개키를 받아 libsodium sealed box로 값을 암호화한 뒤 `PUT`으로
 업로드합니다. 기본값으로는 **이미 시크릿이 있는 저장소만** 갱신합니다.
 
 ### 방법 2 — 명령줄에서

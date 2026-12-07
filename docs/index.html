@@ -448,7 +448,12 @@
         card.hidden = !matches;
         if (matches) visible += 1;
       });
-      if (query) status.textContent = translations[currentLanguage].matches(visible);
+      const text = translations[currentLanguage];
+      if (query) status.textContent = text.matches(visible);
+      else if (loadedRepositories) {
+        // Search cleared: restore the overall count instead of the stale "N matching".
+        status.textContent = loadedRepositories.length ? text.count(loadedRepositories.length) : text.noProjects;
+      }
     }
     search.addEventListener('input', filterProjects);
   </script>

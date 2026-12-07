@@ -98,9 +98,17 @@ export GMAIL_APP_PASSWORD_NEW='the-new-app-password'
 
 For each repo the tool calls
 `GET /repos/{owner}/{repo}/actions/secrets/GMAIL_APP_PASSWORD`.
-`200` → the secret exists (update it); `404` → it does not (skip, unless
+`200` → the secret exists (update it). `404` is ambiguous — GitHub also answers
+it for a repo the token cannot see — so the tool then calls `GET /repos/{owner}/{repo}`:
+if that repo is not accessible, or the token has no write access, the repo is
+reported as **failed** (never silently skipped, which would leave its old
+password in place); otherwise the secret really does not exist (skip, unless
 `--create-missing`). GitHub never returns secret *values*, only their presence
 and metadata, so nothing sensitive is read back.
+
+The `gh` wrapper treats any failing `gh secret list` the same way (reported as
+failed) and passes the value to `gh secret set` on stdin rather than as an
+argument, so it never appears in the process list.
 
 ## Sample output
 

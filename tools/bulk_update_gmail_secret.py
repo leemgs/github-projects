@@ -60,6 +60,7 @@ import json
 import os
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from pathlib import Path
 from typing import Iterable
@@ -86,6 +87,8 @@ def load_dotenv(path: Path) -> None:
         return
     for raw in path.read_text(encoding="utf-8").splitlines():
         line = raw.strip()
+        if line.startswith("export "):
+            line = line[len("export "):].lstrip()
         if not line or line.startswith("#") or "=" not in line:
             continue
         key, _, value = line.partition("=")
@@ -183,13 +186,25 @@ class GitHub:
     def secret_exists(self, full_name: str, secret_name: str) -> bool:
         try:
             self._request(
-                "GET", f"/repos/{full_name}/actions/secrets/{secret_name}"
+                "GET",
+                f"/repos/{full_name}/actions/secrets/{urllib.parse.quote(secret_name, safe='')}",
             )
             return True
         except GitHubError as exc:
-            if exc.status == 404:
-                return False
-            raise
+            if exc.status != 404:
+                raise
+        # GitHub answers 404 both for a missing secret and for a repo the token
+        # cannot see. Telling them apart matters: reading the second as "not set"
+        # would silently skip the repo and leave its old password in place.
+        try:
+            repo = self.get_repo(full_name)
+        except GitHubError as exc:
+            raise GitHubError(
+                exc.status, "repository not found, or the token cannot access it"
+            ) from None
+        if (repo.get("permissions") or {}).get("push") is False:
+            raise GitHubError(403, "the token has no write access to this repository")
+        return False
 
     def get_repo_public_key(self, full_name: str) -> tuple[str, str]:
         _, payload, _ = self._request(
@@ -202,7 +217,7 @@ class GitHub:
     ) -> int:
         status, _, _ = self._request(
             "PUT",
-            f"/repos/{full_name}/actions/secrets/{secret_name}",
+            f"/repos/{full_name}/actions/secrets/{urllib.parse.quote(secret_name, safe='')}",
             {"encrypted_value": encrypted_value, "key_id": key_id},
         )
         return status  # 201 = created, 204 = updated
@@ -377,10 +392,14 @@ def main(argv: list[str]) -> int:
     secret_value = None if args.dry_run else resolve_secret_value(args)
 
     if not args.dry_run and not args.yes:
-        reply = input(
-            f"About to write '{args.secret_name}' to up to {len(repos)} repos. "
-            "Type 'yes' to continue: "
-        ).strip().lower()
+        try:
+            reply = input(
+                f"About to write '{args.secret_name}' to up to {len(repos)} repos. "
+                "Type 'yes' to continue: "
+            ).strip().lower()
+        except EOFError:
+            eprint("\nERROR: no terminal to confirm on; pass --yes to run non-interactively.")
+            return 2
         if reply != "yes":
             print("Aborted.")
             return 1
