@@ -26,7 +26,7 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-05T23:44:48Z",
+    "pushed_at": "2026-12-06T23:52:13Z",
     "updated_at": "2026-11-12T00:58:46Z"
   },
   {
@@ -56,7 +56,7 @@
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-06T10:00:20Z",
+    "pushed_at": "2026-12-07T12:40:28Z",
     "updated_at": "2026-09-11T05:07:23Z"
   },
   {
@@ -68,16 +68,6 @@
     "language": "Python",
     "pushed_at": "2026-12-04T04:16:18Z",
     "updated_at": "2026-12-02T12:55:39Z"
-  },
-  {
-    "name": "mercucys-bluetooth-5.4-nano-usb-adaptor-ma530",
-    "description": null,
-    "has_pages": true,
-    "homepage": null,
-    "html_url": "https://github.com/leemgs/mercucys-bluetooth-5.4-nano-usb-adaptor-ma530",
-    "language": "Shell",
-    "pushed_at": "2026-09-05T08:57:58Z",
-    "updated_at": "2026-09-05T08:58:01Z"
   },
   {
     "name": "mymemo",
@@ -146,7 +136,7 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-06T02:59:04Z",
+    "pushed_at": "2026-12-07T07:54:08Z",
     "updated_at": "2026-11-12T16:47:36Z"
   },
   {
@@ -156,7 +146,7 @@
     "homepage": "http://leemgs.mooo.com:8501/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-06T09:31:24Z",
+    "pushed_at": "2026-12-07T10:34:59Z",
     "updated_at": "2026-11-12T15:01:24Z"
   },
   {
@@ -166,7 +156,7 @@
     "homepage": "https://leemgs.github.io/used-notifier/",
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
-    "pushed_at": "2026-12-06T11:34:37Z",
+    "pushed_at": "2026-12-07T11:22:11Z",
     "updated_at": "2026-11-11T16:57:21Z"
   },
   {
@@ -186,7 +176,7 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-06T03:59:25Z",
+    "pushed_at": "2026-12-07T04:20:42Z",
     "updated_at": "2026-11-12T04:55:56Z"
   },
   {
@@ -206,7 +196,7 @@
     "homepage": "https://leemgs.github.io/with-people/",
     "html_url": "https://github.com/leemgs/with-people",
     "language": "Python",
-    "pushed_at": "2026-10-15T14:47:28Z",
+    "pushed_at": "2026-12-07T11:15:25Z",
     "updated_at": "2026-10-15T14:47:33Z"
   },
   {
