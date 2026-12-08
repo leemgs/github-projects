@@ -118,16 +118,21 @@ each repository whose secret you change.
 
 ## Editing the project list
 
-`docs/projects.json` is both the fallback list rendered by `index.html` and the
-set of targets used by the bulk updater. Each entry's `html_url` determines the
+`docs/projects.json` is the **complete** project list rendered by `index.html` and
+the set of targets used by the bulk updater. Each entry's `html_url` determines the
 `owner/repo` that gets updated, so keep that field accurate when adding or
 removing projects.
 
 ### Automatic refresh (GitHub Actions)
 
-`index.html` reads the live repository list from the GitHub API in the visitor's
-browser and only falls back to `projects.json` if that fails (rate limit,
-timeout). To keep the fallback from going stale, the
+`index.html` builds its cards from `projects.json` and overlays one live GitHub
+API call (`users/<owner>/repos`, sorted by last update). That call returns only
+the **100 most recently updated** repositories, and this account has several
+hundred, so it cannot be the whole list: it refreshes the entries it contains
+(latest push date, About text), adds brand-new Pages repos, and drops ones whose
+Pages was just switched off, while every other project comes from
+`projects.json`. If the API fails (rate limit, timeout), the bundled list is
+shown as is. To keep `projects.json` complete and current, the
 [`Refresh project list`](.github/workflows/update-projects.yml) workflow runs
 **daily at 03:17 UTC** (and on demand via *Actions → Refresh project list → Run
 workflow*). It runs `tools/update_projects_json.py`, which lists the owner's
@@ -203,8 +208,12 @@ python3 bulk_update_gmail_secret.py             # 기존 저장소만 갱신
 
 ### 프로젝트 목록 자동 갱신 (GitHub Actions)
 
-홈페이지는 방문자 브라우저에서 GitHub API로 최신 목록을 먼저 불러오고, 실패하면
-`docs/projects.json`을 대신 사용합니다. 이 대체 목록이 오래되지 않도록
+홈페이지는 `docs/projects.json`(전체 목록)을 기본으로 하고, 방문자 브라우저에서
+GitHub API를 한 번 호출해 덧입힙니다. 이 API는 **최근 갱신된 100개만** 돌려주는데
+이 계정의 저장소는 수백 개라 전체 목록이 될 수 없으므로, 응답에 있는 항목(최근
+push 시각, About)을 최신으로 바꾸고, 새로 생긴 Pages 저장소를 추가하고, 방금 Pages를
+끈 저장소를 제외하는 데만 쓰입니다. API가 실패하면(속도 제한, 시간 초과) 목록 파일을
+그대로 보여 줍니다. `projects.json`이 항상 완전하고 최신 상태가 되도록
 [`Refresh project list`](.github/workflows/update-projects.yml) 워크플로가
 **매일 03:17 UTC**(수동 실행도 가능: *Actions → Refresh project list → Run
 workflow*)에 실행되어 GitHub Pages가 켜진 공개 저장소 목록을 다시 만들고, 변경이

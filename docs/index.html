@@ -417,10 +417,32 @@
       });
     });
 
+    // The bundled list is the complete one: a daily workflow rebuilds it by following every
+    // page of the GitHub API. The live API is called once and only returns the 100 most
+    // recently updated repositories, so it refreshes those entries (and picks up brand-new
+    // or just-unpublished ones) instead of being treated as the whole list.
     async function loadRepositories() {
+      const [bundled, live] = await Promise.allSettled([loadBundledList(), loadLiveList()]);
+      if (bundled.status === 'rejected' && live.status === 'rejected') throw bundled.reason;
+      if (bundled.status === 'rejected') console.warn('Bundled project list unavailable; showing only recent repositories.', bundled.reason);
+      if (live.status === 'rejected') console.warn('Using the bundled project list because GitHub is unavailable.', live.reason);
+      return mergeRepositories(
+        bundled.status === 'fulfilled' ? bundled.value : [],
+        live.status === 'fulfilled' ? live.value : []
+      );
+    }
+
+    function mergeRepositories(bundled, live) {
+      const liveByName = new Map(live.map(repo => [repo.name, repo]));
+      const merged = bundled.map(repo => liveByName.get(repo.name) || repo);
+      const known = new Set(bundled.map(repo => repo.name));
+      live.forEach(repo => { if (!known.has(repo.name)) merged.push(repo); });
+      return merged;
+    }
+
+    async function loadLiveList() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
-
       try {
         const response = await fetch(endpoint, {
           headers: {Accept: 'application/vnd.github+json'},
@@ -430,14 +452,17 @@
         const repositories = await response.json();
         if (!Array.isArray(repositories)) throw new Error('GitHub returned an invalid response');
         return repositories;
-      } catch (error) {
-        console.warn('Using the bundled project list because GitHub is unavailable.', error);
-        const fallback = await fetch('./projects.json');
-        if (!fallback.ok) throw new Error('Bundled project list returned ' + fallback.status);
-        return fallback.json();
       } finally {
         clearTimeout(timeout);
       }
+    }
+
+    async function loadBundledList() {
+      const response = await fetch('./projects.json');
+      if (!response.ok) throw new Error('Bundled project list returned ' + response.status);
+      const repositories = await response.json();
+      if (!Array.isArray(repositories)) throw new Error('Bundled project list is invalid');
+      return repositories;
     }
 
     function filterProjects() {

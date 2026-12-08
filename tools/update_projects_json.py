@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Regenerate docs/projects.json from the GitHub API.
 
-index.html fetches the live repository list in the visitor's browser and falls
-back to this bundled file when the API is unavailable (rate limit, timeout).
-Run on a schedule by .github/workflows/update-projects.yml so that fallback --
-and the bulk secret updater, which reads the same list -- never goes stale.
+index.html uses this bundled file as the complete project list and overlays one live
+API call (only the 100 most recently updated repos) on top of it. Unlike that call,
+this script follows every API page, so no Pages repo is missed. Run on a schedule by
+.github/workflows/update-projects.yml so the list -- and the bulk secret updater,
+which reads it too -- never goes stale.
 
 Mirrors the filter used by index.html: public repos owned by --owner that have
 GitHub Pages enabled, excluding the <owner>.github.io user site.

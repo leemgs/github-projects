@@ -1,9 +1,10 @@
 name: Refresh project list
 
-# Keeps docs/projects.json (the homepage's fallback list, also used by the bulk
-# secret updater) in sync with the repositories that have GitHub Pages enabled,
-# then redeploys the site. index.html already reads the live API first; this
-# covers visitors whose browser is rate-limited or offline from the API.
+# Keeps docs/projects.json (the homepage's complete project list, also used by the
+# bulk secret updater) in sync with the repositories that have GitHub Pages enabled,
+# then redeploys the site. This follows every API page; the live call index.html
+# makes in the browser only sees the 100 most recently updated repos, so it can
+# refresh entries but cannot replace this list.
 on:
   schedule:
     - cron: "17 3 * * *" # daily, 03:17 UTC (schedule only runs on the default branch)
