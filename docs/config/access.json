@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "algorithm": "SHA-256",
+  "note": "Simple access gate for a static site. Not a security boundary. Store only SHA-256 hex digests here, never plaintext codes.",
+  "digests": [
+    "af36ce4dfe30e46821f11b640e9cc2d178a9c04a66f0d18cb21273358abeefaa",
+    "a05f757677aa59387f11e957a42ed160dfab5539f7ce9f968daa66b7a29c0950"
+  ]
+}
