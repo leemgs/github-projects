@@ -26,7 +26,7 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-20T21:02:17Z",
+    "pushed_at": "2026-12-22T00:01:29Z",
     "updated_at": "2026-12-19T14:32:20Z"
   },
   {
@@ -40,23 +40,13 @@
     "updated_at": "2026-12-19T14:32:37Z"
   },
   {
-    "name": "github-grammar",
-    "description": "🚴 GitHub 기능을 시험·평가하는 샌드박스 — Travis CI·Jenkins·Azure 파이프라인 예제, 이슈/PR 템플릿, 사이트 장애 알림 스크립트",
-    "has_pages": true,
-    "homepage": "",
-    "html_url": "https://github.com/leemgs/github-grammar",
-    "language": "HTML",
-    "pushed_at": "2026-12-19T01:33:36Z",
-    "updated_at": "2026-12-19T14:32:55Z"
-  },
-  {
     "name": "github-projects",
     "description": "🗂️ leemgs의 GitHub Pages 프로젝트 목록 허브 — projects.json 자동 갱신과 GMAIL_APP_PASSWORD 시크릿 일괄 업데이터",
     "has_pages": true,
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-20T22:46:40Z",
+    "pushed_at": "2026-12-21T10:34:04Z",
     "updated_at": "2026-12-19T14:33:14Z"
   },
   {
@@ -116,7 +106,7 @@
     "homepage": "https://leemgs.github.io/samsung-substandard/",
     "html_url": "https://github.com/leemgs/samsung-substandard",
     "language": "Python",
-    "pushed_at": "2026-12-19T01:26:56Z",
+    "pushed_at": "2026-12-22T10:04:20Z",
     "updated_at": "2026-12-19T14:35:00Z"
   },
   {
@@ -136,7 +126,7 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-21T00:55:37Z",
+    "pushed_at": "2026-12-22T03:01:17Z",
     "updated_at": "2026-12-19T14:35:40Z"
   },
   {
@@ -146,7 +136,7 @@
     "homepage": "http://leemgs.mooo.com:8501/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-21T07:58:00Z",
+    "pushed_at": "2026-12-22T04:26:42Z",
     "updated_at": "2026-12-19T14:36:01Z"
   },
   {
@@ -176,7 +166,7 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-21T02:09:23Z",
+    "pushed_at": "2026-12-22T03:59:27Z",
     "updated_at": "2026-12-19T14:37:02Z"
   },
   {
@@ -198,15 +188,5 @@
     "language": "Python",
     "pushed_at": "2026-12-19T01:48:55Z",
     "updated_at": "2026-12-19T14:37:39Z"
-  },
-  {
-    "name": "workspace",
-    "description": "🏠 임근식(Geunsik Lim)의 GitHub Pages 작업 공간 — 대표 프로젝트로 연결되는 라이트/다크 모드 랜딩 페이지",
-    "has_pages": true,
-    "homepage": "",
-    "html_url": "https://github.com/leemgs/workspace",
-    "language": "HTML",
-    "pushed_at": "2026-12-19T01:22:05Z",
-    "updated_at": "2026-12-19T14:37:57Z"
   }
 ]
