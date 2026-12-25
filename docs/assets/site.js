@@ -3,16 +3,34 @@
  *
  * - Reads SHA-256 hex digests from ../config/access.json (relative to this script).
  * - Compares against the SHA-256 of the access code typed by the visitor.
- * - Keeps the unlocked state in sessionStorage for the browser tab session.
+ * - Remembers the matched digest in localStorage under one shared key so every
+ *   project hosted on leemgs.github.io (same origin) stays unlocked after a
+ *   single code entry, even after the browser is closed and reopened. If the
+ *   digest is removed from access.json, the stored grant is invalid automatically.
  */
 (function () {
-  var KEY = "github-projects-access";
+  var KEY = "github-projects-access";          // legacy per-tab key (kept in sync)
+  var SHARED_KEY = "leemgs_pages_access_v1";   // shared across leemgs.github.io pages (localStorage)
   var script = document.currentScript;
   var base = script && script.src ? script.src.replace(/[^\/]*$/, "") : "./assets/";
   var configUrl = new URL("../config/access.json", base).href;
+  var verifiedDigests = null;
+
+  function readShared() {
+    try { var v = localStorage.getItem(SHARED_KEY); if (v) return String(v).toLowerCase(); } catch (e) {}
+    try { var s = sessionStorage.getItem(SHARED_KEY); if (s) return String(s).toLowerCase(); } catch (e) {}
+    return "";
+  }
+
+  function writeShared(digest) {
+    var d = String(digest || "").toLowerCase();
+    try { localStorage.setItem(SHARED_KEY, d); } catch (e) {}
+    try { sessionStorage.setItem(SHARED_KEY, d); } catch (e) {}
+  }
 
   function allowed() {
-    try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; }
+    var saved = readShared();
+    return !!verifiedDigests && !!saved && verifiedDigests.indexOf(saved) !== -1;
   }
 
   function sha256Hex(text) {
@@ -170,6 +188,7 @@
       return sha256Hex(String(code).trim()).then(function (digest) {
         var ok = list.indexOf(digest) !== -1;
         if (ok) {
+          writeShared(digest);
           try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
           document.documentElement.classList.remove("gp-locked");
           var g = document.getElementById("gate");
@@ -182,14 +201,22 @@
     });
   }
 
-  function initAuth() {
-    loadDigests().catch(function () { /* retried on unlock */ });
-
-    if (allowed()) return;
+  function showLock() {
     injectStyle();
     document.documentElement.classList.add("gp-locked");
     if (document.body) buildGate();
     else document.addEventListener("DOMContentLoaded", buildGate);
+  }
+
+  function initAuth() {
+    showLock(); /* hide the page while the stored grant is checked against current digests */
+    loadDigests().then(function (list) {
+      verifiedDigests = list;
+      if (!allowed()) return; /* keep locked and show the gate */
+      document.documentElement.classList.remove("gp-locked");
+      var g = document.getElementById("gate");
+      if (g) g.remove();
+    }).catch(function () { /* retried on unlock */ });
   }
 
   window.unlock = unlock;
