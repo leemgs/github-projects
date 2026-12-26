@@ -10,41 +10,24 @@
   <link rel="icon" href="./assets/github-mark.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="/assets/site-theme.css" />
+  <script src="/assets/site-theme.js"></script>
   <style>
+    /* Colours come from /assets/site-theme.css (shared with leemgs.github.io). */
     :root {
-      color-scheme: light dark;
-      --bg: #f4f7fb;
-      --bg-accent: #e8f0fb;
-      --paper: #ffffff;
-      --ink: #17243a;
-      --muted: #526277;
-      --line: #dce4ef;
-      --brand: #2563c9;
-      --brand-strong: #16335c;
-      --warm: #e07a2f;
-      --warm-soft: #fff3e6;
-      --ok: #1f7a4d;
-      --shadow-sm: 0 1px 2px rgba(16, 39, 76, .06), 0 4px 12px rgba(16, 39, 76, .06);
-      --shadow-lg: 0 18px 44px rgba(16, 39, 76, .16);
+      --bg-accent: var(--surface-2);
+      --paper: var(--surface);
+      --ink: var(--text);
+      --line: var(--border);
+      --brand: var(--accent);
+      --brand-strong: var(--text-strong);
+      --warm: var(--amber);
+      --warm-soft: var(--amber-bg);
+      --ok: var(--good);
+      --shadow-sm: 0 1px 2px color-mix(in srgb, var(--text) 8%, transparent), 0 4px 12px color-mix(in srgb, var(--text) 6%, transparent);
+      --shadow-lg: var(--shadow);
       --radius: 16px;
       --font: "Pretendard Variable", "Pretendard", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0d1522;
-        --bg-accent: #142133;
-        --paper: #172233;
-        --ink: #eef4fc;
-        --muted: #a8b8cd;
-        --line: #2a3a50;
-        --brand: #79adff;
-        --brand-strong: #cfe2ff;
-        --warm: #ffb06b;
-        --warm-soft: #33261a;
-        --ok: #6ed49b;
-        --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3), 0 4px 12px rgba(0, 0, 0, .3);
-        --shadow-lg: 0 18px 44px rgba(0, 0, 0, .45);
-      }
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -65,14 +48,11 @@
 
     /* ---- Top navigation bar ---- */
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: color-mix(in srgb, var(--brand-strong) 92%, transparent);
-      backdrop-filter: saturate(160%) blur(12px);
-      -webkit-backdrop-filter: saturate(160%) blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, .12);
-      box-shadow: 0 6px 24px rgba(6, 16, 33, .18);
+      position: relative;
+      z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: none;
     }
     .topbar-inner {
       display: flex;
@@ -89,7 +69,7 @@
       gap: .55rem;
       min-height: 44px;
       text-decoration: none;
-      color: #fff;
+      color: var(--text-strong);
       font-weight: 800;
       letter-spacing: .01em;
       white-space: nowrap;
@@ -97,9 +77,10 @@
     .brand img {
       width: 26px;
       height: 26px;
-      filter: invert(1);
+      filter: none;
       flex: 0 0 auto;
     }
+    html[data-theme="midnight"] .brand img { filter: invert(1); }
     .brand-name { font-size: 1.05rem; }
     .topnav {
       display: flex;
@@ -117,14 +98,14 @@
       padding: .45rem .85rem;
       border-radius: 999px;
       text-decoration: none;
-      color: #eaf1fb;
+      color: var(--text);
       font-weight: 600;
       font-size: .92rem;
-      border: 1px solid transparent;
+      border: 1px solid var(--border);
       transition: background .15s ease, border-color .15s ease, transform .12s ease;
     }
     .topnav-link svg { width: 17px; height: 17px; flex: 0 0 auto; }
-    .topnav-link:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .2); }
+    .topnav-link:hover { background: var(--hover); border-color: var(--border-strong); }
     .topnav-link.accent {
       background: linear-gradient(135deg, #ff9d4d, #e07a2f);
       color: #241405;
@@ -140,7 +121,8 @@
       gap: .25rem;
       padding: .2rem;
       border-radius: 999px;
-      background: rgba(255, 255, 255, .1);
+      background: var(--surface-3);
+      border: 1px solid var(--border);
     }
     .lang-group button {
       min-height: 36px;
@@ -148,14 +130,14 @@
       border: 0;
       border-radius: 999px;
       background: transparent;
-      color: #dce6f5;
+      color: var(--text);
       cursor: pointer;
       font: inherit;
       font-weight: 600;
       font-size: .88rem;
       transition: background .15s ease, color .15s ease;
     }
-    .lang-group button[aria-pressed="true"] { background: #fff; color: #173a67; }
+    .lang-group button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
 
     /* ---- Page shell ---- */
     .shell {
@@ -306,7 +288,7 @@
     .chip[aria-pressed="true"] {
       background: var(--brand);
       border-color: var(--brand);
-      color: #fff;
+      color: var(--bg);
     }
     .chip .count {
       font-size: .76rem;
@@ -392,9 +374,7 @@
     }
     .repo-icon-link:hover { background: color-mix(in srgb, var(--brand) 14%, transparent); }
     .repo-icon-link img { display: block; width: 20px; height: 20px; opacity: .82; }
-    @media (prefers-color-scheme: dark) {
-      .repo-icon-link img { filter: invert(1); }
-    }
+    html[data-theme="midnight"] .repo-icon-link img { filter: invert(1); }
     .project-desc {
       margin: 0;
       color: var(--muted);
@@ -462,6 +442,17 @@
   <script src="./assets/site.js?v=20261225-1"></script>
 </head>
 <body>
+  <nav class="site-menu" aria-label="Main menu">
+    <span class="site-menu-spacer" aria-hidden="true"></span>
+    <div class="site-menu-links">
+      <a href="/">Home</a>
+      <a href="/profile/">Profile</a>
+      <a href="/#activity">Activity</a>
+      <a href="/github-projects/" aria-current="page">GitHub Projects</a>
+      <a href="/swtrends/">SW Trends</a>
+    </div>
+    <div class="site-theme-slot" data-site-theme-slot></div>
+  </nav>
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="./" aria-label="GitHub Projects home">
