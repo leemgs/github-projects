@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/repo-logo.svg" alt="github-projects logo" width="100%">
+</p>
+
 # github-projects
 
 A small GitHub Pages site that lists the web projects published under
