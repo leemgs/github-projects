@@ -7,7 +7,7 @@
     "html_url": "https://github.com/leemgs/ai-society-lab",
     "language": "HTML",
     "pushed_at": "2026-12-20T12:55:02Z",
-    "updated_at": "2026-12-19T14:31:29Z"
+    "updated_at": "2026-12-27T02:43:12Z"
   },
   {
     "name": "bucket-list",
@@ -17,7 +17,7 @@
     "html_url": "https://github.com/leemgs/bucket-list",
     "language": "HTML",
     "pushed_at": "2026-12-25T14:33:38Z",
-    "updated_at": "2026-12-19T14:31:57Z"
+    "updated_at": "2026-12-27T02:56:48Z"
   },
   {
     "name": "conference_field",
@@ -26,18 +26,18 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-25T22:26:04Z",
-    "updated_at": "2026-12-19T14:32:20Z"
+    "pushed_at": "2026-12-26T21:19:59Z",
+    "updated_at": "2026-12-27T03:00:57Z"
   },
   {
     "name": "game-galaga",
     "description": "👾 단일 HTML + Canvas로 만든 오리지널 편대 슈팅 게임 'Formation Strike' — 난이도 모드와 하이스코어 지원",
     "has_pages": true,
-    "homepage": "",
+    "homepage": "https://leemgs.github.io/game-galaga/",
     "html_url": "https://github.com/leemgs/game-galaga",
     "language": null,
     "pushed_at": "2026-12-19T01:32:17Z",
-    "updated_at": "2026-12-19T14:32:37Z"
+    "updated_at": "2026-12-27T03:05:05Z"
   },
   {
     "name": "github-projects",
@@ -46,8 +46,18 @@
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-26T07:53:07Z",
-    "updated_at": "2026-12-19T14:33:14Z"
+    "pushed_at": "2026-12-26T09:58:01Z",
+    "updated_at": "2026-12-27T03:13:34Z"
+  },
+  {
+    "name": "hibrain-prof-notifier",
+    "description": "Hibrain 임용 공지 알리미 — 산학·비전임 포함 교수 채용 공고 수집·이메일 알림, 56세 희망퇴직 박사 맞춤 대시보드",
+    "has_pages": true,
+    "homepage": "https://leemgs.github.io/hibrain-prof-notifier/",
+    "html_url": "https://github.com/leemgs/hibrain-prof-notifier",
+    "language": "Python",
+    "pushed_at": "2026-12-27T02:49:05Z",
+    "updated_at": "2026-12-27T03:24:07Z"
   },
   {
     "name": "life-plan",
@@ -57,7 +67,7 @@
     "html_url": "https://github.com/leemgs/life-plan",
     "language": "Python",
     "pushed_at": "2026-12-25T14:41:27Z",
-    "updated_at": "2026-12-19T14:31:04Z"
+    "updated_at": "2026-12-27T03:38:36Z"
   },
   {
     "name": "mymemo",
@@ -67,7 +77,7 @@
     "html_url": "https://github.com/leemgs/mymemo",
     "language": "JavaScript",
     "pushed_at": "2026-12-25T14:33:42Z",
-    "updated_at": "2026-12-19T14:33:35Z"
+    "updated_at": "2026-12-27T04:07:50Z"
   },
   {
     "name": "myoci",
@@ -77,7 +87,7 @@
     "html_url": "https://github.com/leemgs/myoci",
     "language": "Shell",
     "pushed_at": "2026-12-19T01:34:29Z",
-    "updated_at": "2026-12-19T14:33:54Z"
+    "updated_at": "2026-12-27T04:09:28Z"
   },
   {
     "name": "pension",
@@ -87,7 +97,7 @@
     "html_url": "https://github.com/leemgs/pension",
     "language": "JavaScript",
     "pushed_at": "2026-12-25T14:33:44Z",
-    "updated_at": "2026-12-19T14:34:14Z"
+    "updated_at": "2026-12-27T04:11:54Z"
   },
   {
     "name": "samsung-substandard",
@@ -97,7 +107,7 @@
     "html_url": "https://github.com/leemgs/samsung-substandard",
     "language": "Python",
     "pushed_at": "2026-12-25T14:33:45Z",
-    "updated_at": "2026-12-24T03:17:45Z"
+    "updated_at": "2026-12-27T04:12:05Z"
   },
   {
     "name": "semmelweis-pharm",
@@ -107,7 +117,7 @@
     "html_url": "https://github.com/leemgs/semmelweis-pharm",
     "language": null,
     "pushed_at": "2026-12-25T14:33:46Z",
-    "updated_at": "2026-12-19T14:35:19Z"
+    "updated_at": "2026-12-27T04:12:09Z"
   },
   {
     "name": "stock-alert",
@@ -116,18 +126,18 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-26T02:02:06Z",
-    "updated_at": "2026-12-19T14:35:40Z"
+    "pushed_at": "2026-12-27T01:12:25Z",
+    "updated_at": "2026-12-27T04:12:22Z"
   },
   {
     "name": "stock-quant-trader-kis",
     "description": "🚀 한국투자증권(KIS) API 기반 자동매매 프레임워크 — 변동성 돌파·모멘텀 전략, SQLite 거래 기록, Streamlit 대시보드와 시장국면 리포트",
     "has_pages": true,
-    "homepage": "http://leemgs.mooo.com:8501/",
+    "homepage": "https://leemgs.github.io/stock-quant-trader-kis/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-26T03:28:06Z",
-    "updated_at": "2026-12-19T14:36:01Z"
+    "pushed_at": "2026-12-27T07:52:29Z",
+    "updated_at": "2026-12-27T04:12:25Z"
   },
   {
     "name": "used-notifier",
@@ -137,7 +147,7 @@
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
     "pushed_at": "2026-12-25T14:33:50Z",
-    "updated_at": "2026-12-22T22:43:01Z"
+    "updated_at": "2026-12-27T04:12:39Z"
   },
   {
     "name": "web-ssh",
@@ -147,7 +157,7 @@
     "html_url": "https://github.com/leemgs/web-ssh",
     "language": null,
     "pushed_at": "2026-12-25T14:33:52Z",
-    "updated_at": "2026-12-19T14:36:42Z"
+    "updated_at": "2026-12-27T04:12:43Z"
   },
   {
     "name": "webinar",
@@ -156,8 +166,8 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-26T03:03:53Z",
-    "updated_at": "2026-12-19T14:37:02Z"
+    "pushed_at": "2026-12-27T02:36:07Z",
+    "updated_at": "2026-12-27T04:12:44Z"
   },
   {
     "name": "weekend-farm",
@@ -167,7 +177,7 @@
     "html_url": "https://github.com/leemgs/weekend-farm",
     "language": null,
     "pushed_at": "2026-12-25T14:34:08Z",
-    "updated_at": "2026-12-19T14:37:20Z"
+    "updated_at": "2026-12-27T04:12:45Z"
   },
   {
     "name": "with-people",
@@ -177,6 +187,6 @@
     "html_url": "https://github.com/leemgs/with-people",
     "language": "Python",
     "pushed_at": "2026-12-19T01:48:55Z",
-    "updated_at": "2026-12-19T14:37:39Z"
+    "updated_at": "2026-12-27T04:12:46Z"
   }
 ]
