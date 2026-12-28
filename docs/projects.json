@@ -6,7 +6,7 @@
     "homepage": "https://leemgs.github.io/ai-society-lab/",
     "html_url": "https://github.com/leemgs/ai-society-lab",
     "language": "HTML",
-    "pushed_at": "2026-12-20T12:55:02Z",
+    "pushed_at": "2026-12-27T10:28:28Z",
     "updated_at": "2026-12-27T02:43:12Z"
   },
   {
@@ -16,7 +16,7 @@
     "homepage": "https://leemgs.github.io/bucket-list/",
     "html_url": "https://github.com/leemgs/bucket-list",
     "language": "HTML",
-    "pushed_at": "2026-12-25T14:33:38Z",
+    "pushed_at": "2026-12-27T10:29:16Z",
     "updated_at": "2026-12-27T02:56:48Z"
   },
   {
@@ -26,7 +26,7 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-26T21:19:59Z",
+    "pushed_at": "2026-12-27T21:49:51Z",
     "updated_at": "2026-12-27T03:00:57Z"
   },
   {
@@ -36,7 +36,7 @@
     "homepage": "https://leemgs.github.io/game-galaga/",
     "html_url": "https://github.com/leemgs/game-galaga",
     "language": null,
-    "pushed_at": "2026-12-19T01:32:17Z",
+    "pushed_at": "2026-12-27T10:29:35Z",
     "updated_at": "2026-12-27T03:05:05Z"
   },
   {
@@ -46,7 +46,7 @@
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-26T09:58:01Z",
+    "pushed_at": "2026-12-28T11:23:53Z",
     "updated_at": "2026-12-27T03:13:34Z"
   },
   {
@@ -56,7 +56,7 @@
     "homepage": "https://leemgs.github.io/hibrain-prof-notifier/",
     "html_url": "https://github.com/leemgs/hibrain-prof-notifier",
     "language": "Python",
-    "pushed_at": "2026-12-27T02:49:05Z",
+    "pushed_at": "2026-12-27T10:30:21Z",
     "updated_at": "2026-12-27T03:24:07Z"
   },
   {
@@ -76,7 +76,7 @@
     "homepage": "https://leemgs.github.io/mymemo/",
     "html_url": "https://github.com/leemgs/mymemo",
     "language": "JavaScript",
-    "pushed_at": "2026-12-25T14:33:42Z",
+    "pushed_at": "2026-12-27T10:31:33Z",
     "updated_at": "2026-12-27T04:07:50Z"
   },
   {
@@ -86,7 +86,7 @@
     "homepage": "https://myoci.mooo.com/",
     "html_url": "https://github.com/leemgs/myoci",
     "language": "Shell",
-    "pushed_at": "2026-12-19T01:34:29Z",
+    "pushed_at": "2026-12-27T10:31:37Z",
     "updated_at": "2026-12-27T04:09:28Z"
   },
   {
@@ -96,8 +96,18 @@
     "homepage": "https://leemgs.github.io/pension/",
     "html_url": "https://github.com/leemgs/pension",
     "language": "JavaScript",
-    "pushed_at": "2026-12-25T14:33:44Z",
+    "pushed_at": "2026-12-27T10:31:55Z",
     "updated_at": "2026-12-27T04:11:54Z"
+  },
+  {
+    "name": "photorama",
+    "description": "📷 Geunsik's Photorama — 의존성 없는 Jekyll 사진 저널. 앨범, 라이트박스, 검색, 다크 모드 지원",
+    "has_pages": true,
+    "homepage": "",
+    "html_url": "https://github.com/leemgs/photorama",
+    "language": "JavaScript",
+    "pushed_at": "2026-12-27T10:31:57Z",
+    "updated_at": "2026-12-27T04:11:56Z"
   },
   {
     "name": "samsung-substandard",
@@ -106,7 +116,7 @@
     "homepage": "https://leemgs.github.io/samsung-substandard/",
     "html_url": "https://github.com/leemgs/samsung-substandard",
     "language": "Python",
-    "pushed_at": "2026-12-25T14:33:45Z",
+    "pushed_at": "2026-12-27T10:32:27Z",
     "updated_at": "2026-12-27T04:12:05Z"
   },
   {
@@ -116,7 +126,7 @@
     "homepage": "https://leemgs.github.io/semmelweis-pharm/",
     "html_url": "https://github.com/leemgs/semmelweis-pharm",
     "language": null,
-    "pushed_at": "2026-12-25T14:33:46Z",
+    "pushed_at": "2026-12-27T10:32:33Z",
     "updated_at": "2026-12-27T04:12:09Z"
   },
   {
@@ -126,7 +136,7 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-27T01:12:25Z",
+    "pushed_at": "2026-12-28T01:57:14Z",
     "updated_at": "2026-12-27T04:12:22Z"
   },
   {
@@ -136,7 +146,7 @@
     "homepage": "https://leemgs.github.io/stock-quant-trader-kis/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-27T07:52:29Z",
+    "pushed_at": "2026-12-28T08:54:15Z",
     "updated_at": "2026-12-27T04:12:25Z"
   },
   {
@@ -146,7 +156,7 @@
     "homepage": "https://leemgs.github.io/used-notifier/",
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
-    "pushed_at": "2026-12-25T14:33:50Z",
+    "pushed_at": "2026-12-27T10:33:38Z",
     "updated_at": "2026-12-27T04:12:39Z"
   },
   {
@@ -156,7 +166,7 @@
     "homepage": "https://leemgs.github.io/web-ssh/",
     "html_url": "https://github.com/leemgs/web-ssh",
     "language": null,
-    "pushed_at": "2026-12-25T14:33:52Z",
+    "pushed_at": "2026-12-27T10:33:47Z",
     "updated_at": "2026-12-27T04:12:43Z"
   },
   {
@@ -166,7 +176,7 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-27T02:36:07Z",
+    "pushed_at": "2026-12-28T02:57:17Z",
     "updated_at": "2026-12-27T04:12:44Z"
   },
   {
@@ -176,7 +186,7 @@
     "homepage": "https://leemgs.github.io/weekend-farm/",
     "html_url": "https://github.com/leemgs/weekend-farm",
     "language": null,
-    "pushed_at": "2026-12-25T14:34:08Z",
+    "pushed_at": "2026-12-27T10:33:53Z",
     "updated_at": "2026-12-27T04:12:45Z"
   },
   {
@@ -186,7 +196,7 @@
     "homepage": "https://leemgs.github.io/with-people/",
     "html_url": "https://github.com/leemgs/with-people",
     "language": "Python",
-    "pushed_at": "2026-12-19T01:48:55Z",
+    "pushed_at": "2026-12-27T10:33:56Z",
     "updated_at": "2026-12-27T04:12:46Z"
   }
 ]
