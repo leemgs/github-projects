@@ -914,19 +914,34 @@
         });
         if (!response.ok) throw new Error('GitHub returned ' + response.status);
         const repositories = await response.json();
-        if (!Array.isArray(repositories)) throw new Error('GitHub returned an invalid response');
+        if (!validRepositoryList(repositories)) throw new Error('GitHub returned an invalid response');
         return repositories;
       } finally {
         clearTimeout(timeout);
       }
     }
 
+    function validRepositoryList(repositories) {
+      return Array.isArray(repositories) && repositories.every(repo =>
+        repo && typeof repo.name === 'string' && repo.name.length > 0 &&
+        typeof repo.has_pages === 'boolean' &&
+        typeof repo.html_url === 'string' &&
+        ['description', 'homepage', 'language', 'pushed_at', 'updated_at'].every(
+          field => repo[field] == null || typeof repo[field] === 'string'));
+    }
+
     async function loadBundledList() {
-      const response = await fetch('./projects.json', {cache: 'no-store'});
-      if (!response.ok) throw new Error('Bundled project list returned ' + response.status);
-      const repositories = await response.json();
-      if (!Array.isArray(repositories)) throw new Error('Bundled project list is invalid');
-      return repositories;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      try {
+        const response = await fetch('./projects.json', {cache: 'no-store', signal: controller.signal});
+        if (!response.ok) throw new Error('Bundled project list returned ' + response.status);
+        const repositories = await response.json();
+        if (!validRepositoryList(repositories)) throw new Error('Bundled project list is invalid');
+        return repositories;
+      } finally {
+        clearTimeout(timeout);
+      }
     }
   </script>
 </body>

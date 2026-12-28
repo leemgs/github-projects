@@ -132,6 +132,7 @@ each repository whose secret you change.
 python3 -m compileall -q tools
 bash -n tools/bulk_update_gmail_secret_gh.sh
 bash tools/test_bulk_update_gmail_secret_gh.sh
+node --test tools/test_project_list.js
 ```
 
 The shell regression test uses a stub GitHub CLI and does not change secrets.
@@ -152,7 +153,8 @@ hundred, so it cannot be the whole list: it refreshes the entries it contains
 (latest push date, About text), adds brand-new Pages repos, and drops ones whose
 Pages was just switched off, while every other project comes from
 `projects.json`. If the API fails (rate limit, timeout), the bundled list is
-shown as is. To keep `projects.json` complete and current, the
+shown as is. Both requests time out after five seconds; an unavailable or invalid
+bundled file falls back to the recent live list. To keep `projects.json` complete and current, the
 [`Refresh project list`](.github/workflows/update-projects.yml) workflow runs
 **daily at 03:17 UTC** (and on demand via *Actions → Refresh project list → Run
 workflow*). It runs `tools/update_projects_json.py`, which lists the owner's
