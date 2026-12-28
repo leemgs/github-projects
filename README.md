@@ -23,6 +23,8 @@ docs/
   index.html       # the project listing page (GitHub Pages root)
   secrets.html     # browser-based bulk secret updater (no console needed)
   projects.json    # bundled repository list, also the source of truth for targets
+  assets/site.js   # shared access-code gate (client-side only)
+  config/access.json # SHA-256 code digests; not an authorization boundary
   vendor/libsodium/  # self-hosted libsodium.js used by secrets.html (see its README)
 tools/
   bulk_update_gmail_secret.py      # Python CLI (self-contained, needs PyNaCl)
@@ -37,7 +39,7 @@ tools/
 
 ## Rotating `GMAIL_APP_PASSWORD`
 
-There are two ways to do the same thing. Both update **only repositories that
+The web UI and CLI update **only repositories that
 already have the secret** by default, and both encrypt the value client-side
 with each repository's public key (libsodium *sealed box*) exactly as the GitHub
 API requires — the plaintext never reaches GitHub unencrypted.
@@ -96,6 +98,9 @@ tools/bulk_update_gmail_secret_gh.sh --dry-run
 tools/bulk_update_gmail_secret_gh.sh
 ```
 
+The shell alternative requires Bash, `gh`, and `jq`. An unreadable, empty,
+or invalid project list aborts before any GitHub request.
+
 ### Token scopes
 
 | Token type | Permission needed |
@@ -110,6 +115,7 @@ each repository whose secret you change.
 
 ## ⚠️ Security
 
+- **Access-code gate:** the static-site gate is only a convenience; files are public. Do not store confidential data in this site.
 - **Never commit tokens or passwords.** The root `.gitignore` ignores `.env`;
   keep credentials there or in environment variables only.
 - The web page keeps your token in memory only and talks solely to
@@ -119,6 +125,16 @@ each repository whose secret you change.
   generate a new one.
 
 ---
+
+## Local checks
+
+```sh
+python3 -m compileall -q tools
+bash -n tools/bulk_update_gmail_secret_gh.sh
+bash tools/test_bulk_update_gmail_secret_gh.sh
+```
+
+The shell regression test uses a stub GitHub CLI and does not change secrets.
 
 ## Editing the project list
 

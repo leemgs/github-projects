@@ -45,9 +45,21 @@ fi
 
 # Portable replacement for `mapfile` (not available in bash 3.2, the macOS default).
 REPOS=()
-while IFS= read -r line; do REPOS+=("$line"); done < <(
-  jq -r '.[].html_url | sub("/$";"") | split("/") | .[-2] + "/" + .[-1]' "$PROJECTS_JSON"
-)
+# A process substitution hides jq's exit status from the parent shell.
+# Validate the entire input before making any GitHub calls.
+if ! repo_lines=$(jq -er '
+  if type != "array" then error("expected array") else . end
+  | if length == 0 then error("empty repository list") else . end
+  | map(.html_url | if type != "string" then error("missing html_url")
+      elif test("^https://github[.]com/[A-Za-z0-9-]+/[A-Za-z0-9_.-]+/?$") | not then error("invalid GitHub URL")
+      else capture("^https://github[.]com/(?<owner>[A-Za-z0-9-]+)/(?<repo>[A-Za-z0-9_.-]+)/?$")
+      | .owner + "/" + .repo end)
+  | if any(.[]; . == null) then error("invalid GitHub URL") else .[] end
+' "$PROJECTS_JSON"); then
+  echo "ERROR: could not read a valid non-empty repository list from $PROJECTS_JSON" >&2
+  exit 2
+fi
+while IFS= read -r line; do REPOS+=("$line"); done <<<"$repo_lines"
 
 echo "Secret : $SECRET_NAME"
 echo "Repos  : ${#REPOS[@]}"
