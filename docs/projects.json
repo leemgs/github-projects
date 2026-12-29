@@ -6,7 +6,7 @@
     "homepage": "https://leemgs.github.io/ai-society-lab/",
     "html_url": "https://github.com/leemgs/ai-society-lab",
     "language": "HTML",
-    "pushed_at": "2026-12-27T10:28:28Z",
+    "pushed_at": "2026-12-29T00:04:10Z",
     "updated_at": "2026-12-27T02:43:12Z"
   },
   {
@@ -16,7 +16,7 @@
     "homepage": "https://leemgs.github.io/bucket-list/",
     "html_url": "https://github.com/leemgs/bucket-list",
     "language": "HTML",
-    "pushed_at": "2026-12-27T10:29:16Z",
+    "pushed_at": "2026-12-29T00:05:11Z",
     "updated_at": "2026-12-27T02:56:48Z"
   },
   {
@@ -26,7 +26,7 @@
     "homepage": "https://leemgs.github.io/conference_field/",
     "html_url": "https://github.com/leemgs/conference_field",
     "language": "Python",
-    "pushed_at": "2026-12-27T21:49:51Z",
+    "pushed_at": "2026-12-29T01:28:25Z",
     "updated_at": "2026-12-27T03:00:57Z"
   },
   {
@@ -36,7 +36,7 @@
     "homepage": "https://leemgs.github.io/game-galaga/",
     "html_url": "https://github.com/leemgs/game-galaga",
     "language": null,
-    "pushed_at": "2026-12-27T10:29:35Z",
+    "pushed_at": "2026-12-28T18:09:32Z",
     "updated_at": "2026-12-27T03:05:05Z"
   },
   {
@@ -46,7 +46,7 @@
     "homepage": "https://leemgs.github.io/github-projects/",
     "html_url": "https://github.com/leemgs/github-projects",
     "language": "Python",
-    "pushed_at": "2026-12-28T11:23:53Z",
+    "pushed_at": "2026-12-29T00:06:02Z",
     "updated_at": "2026-12-27T03:13:34Z"
   },
   {
@@ -56,7 +56,7 @@
     "homepage": "https://leemgs.github.io/hibrain-prof-notifier/",
     "html_url": "https://github.com/leemgs/hibrain-prof-notifier",
     "language": "Python",
-    "pushed_at": "2026-12-27T10:30:21Z",
+    "pushed_at": "2026-12-29T00:06:19Z",
     "updated_at": "2026-12-27T03:24:07Z"
   },
   {
@@ -66,7 +66,7 @@
     "homepage": "https://leemgs.github.io/life-plan/",
     "html_url": "https://github.com/leemgs/life-plan",
     "language": "Python",
-    "pushed_at": "2026-12-25T14:41:27Z",
+    "pushed_at": "2026-12-29T00:06:43Z",
     "updated_at": "2026-12-27T03:38:36Z"
   },
   {
@@ -76,7 +76,7 @@
     "homepage": "https://leemgs.github.io/mymemo/",
     "html_url": "https://github.com/leemgs/mymemo",
     "language": "JavaScript",
-    "pushed_at": "2026-12-27T10:31:33Z",
+    "pushed_at": "2026-12-29T00:07:14Z",
     "updated_at": "2026-12-27T04:07:50Z"
   },
   {
@@ -86,7 +86,7 @@
     "homepage": "https://myoci.mooo.com/",
     "html_url": "https://github.com/leemgs/myoci",
     "language": "Shell",
-    "pushed_at": "2026-12-27T10:31:37Z",
+    "pushed_at": "2026-12-29T03:43:30Z",
     "updated_at": "2026-12-27T04:09:28Z"
   },
   {
@@ -96,7 +96,7 @@
     "homepage": "https://leemgs.github.io/pension/",
     "html_url": "https://github.com/leemgs/pension",
     "language": "JavaScript",
-    "pushed_at": "2026-12-27T10:31:55Z",
+    "pushed_at": "2026-12-29T02:07:19Z",
     "updated_at": "2026-12-27T04:11:54Z"
   },
   {
@@ -106,7 +106,7 @@
     "homepage": "",
     "html_url": "https://github.com/leemgs/photorama",
     "language": "JavaScript",
-    "pushed_at": "2026-12-27T10:31:57Z",
+    "pushed_at": "2026-12-29T01:10:34Z",
     "updated_at": "2026-12-27T04:11:56Z"
   },
   {
@@ -116,7 +116,7 @@
     "homepage": "https://leemgs.github.io/samsung-substandard/",
     "html_url": "https://github.com/leemgs/samsung-substandard",
     "language": "Python",
-    "pushed_at": "2026-12-27T10:32:27Z",
+    "pushed_at": "2026-12-29T10:50:15Z",
     "updated_at": "2026-12-27T04:12:05Z"
   },
   {
@@ -125,9 +125,9 @@
     "has_pages": true,
     "homepage": "https://leemgs.github.io/semmelweis-pharm/",
     "html_url": "https://github.com/leemgs/semmelweis-pharm",
-    "language": null,
-    "pushed_at": "2026-12-27T10:32:33Z",
-    "updated_at": "2026-12-27T04:12:09Z"
+    "language": "JavaScript",
+    "pushed_at": "2026-12-29T01:01:45Z",
+    "updated_at": "2026-12-29T01:01:49Z"
   },
   {
     "name": "stock-alert",
@@ -136,7 +136,7 @@
     "homepage": "https://leemgs.github.io/stock-alert/",
     "html_url": "https://github.com/leemgs/stock-alert",
     "language": "Python",
-    "pushed_at": "2026-12-28T01:57:14Z",
+    "pushed_at": "2026-12-29T04:08:17Z",
     "updated_at": "2026-12-27T04:12:22Z"
   },
   {
@@ -146,7 +146,7 @@
     "homepage": "https://leemgs.github.io/stock-quant-trader-kis/",
     "html_url": "https://github.com/leemgs/stock-quant-trader-kis",
     "language": "Python",
-    "pushed_at": "2026-12-28T08:54:15Z",
+    "pushed_at": "2026-12-29T04:02:39Z",
     "updated_at": "2026-12-27T04:12:25Z"
   },
   {
@@ -156,7 +156,7 @@
     "homepage": "https://leemgs.github.io/used-notifier/",
     "html_url": "https://github.com/leemgs/used-notifier",
     "language": "JavaScript",
-    "pushed_at": "2026-12-27T10:33:38Z",
+    "pushed_at": "2026-12-29T00:10:43Z",
     "updated_at": "2026-12-27T04:12:39Z"
   },
   {
@@ -166,7 +166,7 @@
     "homepage": "https://leemgs.github.io/web-ssh/",
     "html_url": "https://github.com/leemgs/web-ssh",
     "language": null,
-    "pushed_at": "2026-12-27T10:33:47Z",
+    "pushed_at": "2026-12-29T00:10:48Z",
     "updated_at": "2026-12-27T04:12:43Z"
   },
   {
@@ -176,7 +176,7 @@
     "homepage": "https://leemgs.github.io/webinar/",
     "html_url": "https://github.com/leemgs/webinar",
     "language": "Python",
-    "pushed_at": "2026-12-28T02:57:17Z",
+    "pushed_at": "2026-12-29T04:48:23Z",
     "updated_at": "2026-12-27T04:12:44Z"
   },
   {
@@ -185,9 +185,9 @@
     "has_pages": true,
     "homepage": "https://leemgs.github.io/weekend-farm/",
     "html_url": "https://github.com/leemgs/weekend-farm",
-    "language": null,
-    "pushed_at": "2026-12-27T10:33:53Z",
-    "updated_at": "2026-12-27T04:12:45Z"
+    "language": "JavaScript",
+    "pushed_at": "2026-12-29T00:10:54Z",
+    "updated_at": "2026-12-28T20:06:41Z"
   },
   {
     "name": "with-people",
@@ -196,7 +196,7 @@
     "homepage": "https://leemgs.github.io/with-people/",
     "html_url": "https://github.com/leemgs/with-people",
     "language": "Python",
-    "pushed_at": "2026-12-27T10:33:56Z",
+    "pushed_at": "2026-12-29T01:01:32Z",
     "updated_at": "2026-12-27T04:12:46Z"
   }
 ]
