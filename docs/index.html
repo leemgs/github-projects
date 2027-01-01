@@ -440,6 +440,20 @@
     }
   </style>
   <script src="./assets/site.js?v=20261225-1"></script>
+<style>
+.visual-roadmap {margin:1.5rem 0;padding:1.2rem;border:1px solid #64748b66;border-radius:14px;background:linear-gradient(145deg,#64748b10,#0ea5e910);text-align:left;color:inherit}
+.visual-roadmap h2{font-size:1.25rem;margin:0 0 .8rem;color:inherit}
+.visual-roadmap ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:.65rem;list-style:none;margin:0;padding:0}
+.visual-roadmap li{padding:.85rem;border-radius:10px;border:1px solid #64748b66;min-width:0;overflow-wrap:anywhere;margin:0}
+.visual-roadmap li strong{display:block;color:inherit;margin-bottom:.4rem;font-size:1rem}
+.visual-roadmap .step-num{display:block;font-size:.8rem;color:inherit;font-weight:bold;margin-bottom:.5rem;opacity:.9}
+.visual-roadmap p{font-size:.88rem;line-height:1.5;margin:.8rem 0 0;color:inherit}
+.visual-roadmap a{text-decoration:underline;text-underline-offset:3px}
+.visual-roadmap .summary-row{display:flex;justify-content:space-between;gap:1rem;align-items:baseline;flex-wrap:wrap}
+.visual-roadmap meter{width:100%;height:1rem;accent-color:#0284c7}
+.visual-roadmap ul{list-style:none;padding:0;margin:0}
+.visual-roadmap ul li{border:0;padding:.25rem 0}
+</style>
 </head>
 <body>
   <nav class="site-menu" aria-label="Main menu">
@@ -507,6 +521,7 @@
           <div id="lang-filters" class="chip-row" role="group" aria-label="Filter by language"></div>
         </div>
 
+        <section id="projects-overview" class="visual-roadmap" hidden aria-labelledby="projects-overview-title"><h2 id="projects-overview-title"></h2><p id="projects-overview-count"></p><ul id="projects-language-chart"></ul><p id="projects-overview-source"></p></section>
         <div id="status" class="status" role="status">Loading published projects…</div>
         <div id="projects" class="project-grid" aria-live="polite"></div>
         <noscript><p class="status">JavaScript is required to retrieve the current project list. You can browse all repositories at <a href="https://github.com/leemgs?tab=repositories">GitHub</a>.</p></noscript>
@@ -621,6 +636,7 @@
 
     function loadAndRender() {
       loadFailed = false;
+      document.querySelector('#projects-overview').hidden = true;
       setStatusText(translations[currentLanguage].loading);
       status.classList.remove('error');
       loadRepositories()
@@ -721,11 +737,40 @@
       });
     }
 
+    function renderOverview(visible) {
+      const ko = currentLanguage === 'ko';
+      const panel = document.querySelector('#projects-overview');
+      panel.hidden = false;
+      document.querySelector('#projects-overview-title').textContent = ko ? '검색 결과의 주요 언어 분포' : 'Primary languages in results';
+      document.querySelector('#projects-overview-count').textContent = (ko ? '현재 결과: ' : 'Visible results: ') + visible.length + ' / ' + loadedRepositories.length;
+      const counts = new Map();
+      visible.forEach(repo => {
+        const name = repo.language || translations[currentLanguage].unspecified;
+        counts.set(name, (counts.get(name) || 0) + 1);
+      });
+      const chart = document.querySelector('#projects-language-chart');
+      chart.replaceChildren();
+      [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).forEach(([language, count]) => {
+        const row = document.createElement('li');
+        const label = document.createElement('span');
+        label.className='summary-row';
+        label.textContent = language + ' — ' + count + ' (' + (count/visible.length*100).toFixed(1) + '%)';
+        const meter = document.createElement('meter');
+        meter.max=visible.length; meter.value=count;
+        meter.setAttribute('aria-label',label.textContent);
+        row.append(label,meter); chart.append(row);
+      });
+      document.querySelector('#projects-overview-source').textContent = ko
+        ? '출처: 현재 로드된 projects.json 및 GitHub 저장소 API(가용 시). 검색·언어 필터 기준, 전체 저장소나 코드 비중이 아닌 프로젝트 수입니다.'
+        : 'Source: loaded projects.json and GitHub repository API (when available). Counts reflect the current search/language filter, not all repositories or lines of code.';
+    }
+
     function renderProjects() {
       if (!loadedRepositories) return;
       const text = translations[currentLanguage];
       projects.replaceChildren();
       const visible = getVisibleRepositories();
+      renderOverview(visible);
       const hasFilter = !!search.value.trim() || activeLanguageFilter !== 'all';
       if (!loadedRepositories.length) {
         status.textContent = text.noProjects;
