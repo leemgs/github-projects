@@ -458,6 +458,9 @@
  .portfolio-evidence{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow-sm);padding:clamp(14px,2.7vw,23px)}.portfolio-head{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}.portfolio-head .guide-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;color:var(--brand);margin:0 0 5px}.portfolio-head h2{margin:0}.portfolio-head #projects-overview-count{font-size:1rem;font-weight:750;border:1px solid var(--line);background:var(--bg-accent);border-radius:10px;padding:9px 12px;margin:0}
 .portfolio-evidence-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}.portfolio-evidence #projects-language-chart li{margin:0 0 8px;padding:0}.portfolio-evidence meter{width:100%;height:14px;accent-color:var(--brand)}.portfolio-evidence meter::-webkit-meter-bar{border:0;border-radius:5px;background:var(--line)}.portfolio-evidence meter::-webkit-meter-optimum-value{border-radius:5px;background:var(--brand)}.portfolio-evidence meter::-moz-meter-bar{border-radius:5px;background:var(--brand)}.portfolio-method{border:1px solid var(--line);background:var(--bg-accent);border-radius:12px;padding:13px;min-width:0}.portfolio-method p{display:flex;align-items:flex-start;gap:8px;line-height:1.55}.portfolio-num{font-weight:800;color:var(--brand);font-size:.8rem;flex-shrink:0}.portal-provenance{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.portal-provenance summary{cursor:pointer;font-weight:650}.portal-provenance p{font-size:.8rem;overflow-wrap:anywhere}
 @media(max-width:700px){.portfolio-evidence-grid{grid-template-columns:1fr;gap:12px}}
+.portfolio-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.portfolio-source{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-accent);min-width:0}.portfolio-source b{font-size:.85rem;overflow-wrap:anywhere}.portfolio-source span{font-size:.78rem;font-weight:650}.portfolio-source small{font-size:.76rem;overflow-wrap:anywhere}.portfolio-source[data-state="unavailable"]{border-style:dashed}.portfolio-source[data-state="available"]{border-inline-start:4px solid var(--brand)}.portfolio-coverage-warning{font-size:.81rem;line-height:1.55;font-weight:650}
+@media(max-width:400px){.portfolio-sources{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -528,6 +531,8 @@
 
         <section id="projects-overview" class="visual-roadmap portfolio-evidence" hidden aria-labelledby="projects-overview-title">
           <div class="portfolio-head"><div><p class="guide-kicker">LIVE INDEX · 프로젝트 탐색</p><h2 id="projects-overview-title"></h2></div><p id="projects-overview-count"></p></div>
+          <div class="portfolio-sources" id="projects-source-cards" aria-label="Data availability / 데이터 가용성"></div>
+          <p class="portfolio-coverage-warning" id="projects-source-warning" role="status"></p>
           <div class="portfolio-evidence-grid">
             <div><ul id="projects-language-chart"></ul></div>
             <aside class="portfolio-method" aria-label="Chart interpretation / 차트 읽는 법">
@@ -648,6 +653,7 @@
     let loadedRepositories = null;
     let activeLanguageFilter = 'all';
     let loadFailed = false;
+    let sourceState = null;
 
     applyLanguage(currentLanguage);
     loadAndRender();
@@ -755,10 +761,34 @@
       });
     }
 
+    function renderSourceState(){
+      const cards=document.querySelector('#projects-source-cards');
+      const warning=document.querySelector('#projects-source-warning');
+      cards.replaceChildren();
+      if(!sourceState){warning.textContent='';return;}
+      const ko=currentLanguage==='ko';
+      for(const [key,label] of [['bundled',ko?'번들 스냅샷':'Bundled snapshot'],['live',ko?'최근 저장소 API':'Recent repositories API']]){
+        const info=sourceState[key];
+        const card=document.createElement('div');card.className='portfolio-source';card.dataset.state=info.available?'available':'unavailable';
+        const title=document.createElement('b');title.textContent=label;
+        const status=document.createElement('span');status.textContent=info.available?(ko?'✓ 로드됨':'✓ Loaded'):(ko?'! 읽기 실패':'! Unavailable');
+        const count=document.createElement('small');count.textContent=info.available
+          ? (ko?`응답 항목 ${info.count}개 (Pages 필터 적용 전)`:`${info.count} rows before Pages filter`)
+          : (ko?'수량을 확인할 수 없음':'Row count unknown');
+        card.append(title,status,count);cards.append(card);
+      }
+      warning.textContent=!sourceState.bundled.available
+        ? (ko?'번들 전체 목록을 읽지 못했습니다. 최근 API 응답만 표시하므로 오래된 프로젝트가 빠질 수 있습니다.':'Bundled inventory unavailable. Recent API results only; older projects may be omitted.')
+        : !sourceState.live.available
+        ? (ko?'실시간 API를 읽지 못했습니다. 번들 스냅샷만 표시하므로 새 변경이 반영되지 않았을 수 있습니다.':'Live API unavailable. Snapshot only; recent changes may not be reflected.')
+        : (ko?'두 응답을 결합한 뒤 Pages 필터를 적용했습니다. GitHub API는 최근 최대 100개를 제공합니다.':'Both sources loaded and merged before the Pages filter. The live API covers at most 100 recent repositories.');
+    }
+
     function renderOverview(visible) {
       const ko = currentLanguage === 'ko';
       const panel = document.querySelector('#projects-overview');
       panel.hidden = false;
+      renderSourceState();
       document.querySelector('#projects-overview-title').textContent = ko ? '검색 결과의 주요 언어 분포' : 'Primary languages in results';
       document.querySelector('#projects-overview-count').textContent = (ko ? '현재 결과: ' : 'Visible results: ') + visible.length + ' / ' + loadedRepositories.length;
       const counts = new Map();
@@ -768,6 +798,9 @@
       });
       const chart = document.querySelector('#projects-language-chart');
       chart.replaceChildren();
+      if(!visible.length){
+        const empty=document.createElement('li');empty.textContent=ko?'현재 조건에 해당하는 프로젝트가 없습니다.':'No projects match the current filters.';chart.append(empty);
+      }
       [...counts].sort((a,b) => b[1]-a[1] || a[0].localeCompare(b[0])).forEach(([language, count]) => {
         const row = document.createElement('li');
         const label = document.createElement('span');
@@ -950,6 +983,10 @@
     // or just-unpublished ones) instead of being treated as the whole list.
     async function loadRepositories() {
       const [bundled, live] = await Promise.allSettled([loadBundledList(), loadLiveList()]);
+      sourceState={
+        bundled:{available:bundled.status==='fulfilled',count:bundled.status==='fulfilled'?bundled.value.length:null},
+        live:{available:live.status==='fulfilled',count:live.status==='fulfilled'?live.value.length:null}
+      };
       if (bundled.status === 'rejected' && live.status === 'rejected') throw bundled.reason;
       if (bundled.status === 'rejected') console.warn('Bundled project list unavailable; showing only recent repositories.', bundled.reason);
       if (live.status === 'rejected') console.warn('Using the bundled project list because GitHub is unavailable.', live.reason);
