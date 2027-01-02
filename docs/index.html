@@ -454,6 +454,11 @@
 .visual-roadmap ul{list-style:none;padding:0;margin:0}
 .visual-roadmap ul li{border:0;padding:.25rem 0}
 </style>
+<style id="editorial-phase2">
+ .portfolio-evidence{background:var(--paper);border-color:var(--line);box-shadow:var(--shadow-sm);padding:clamp(14px,2.7vw,23px)}.portfolio-head{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-bottom:16px}.portfolio-head .guide-kicker{font-size:.72rem;font-weight:800;letter-spacing:.13em;color:var(--brand);margin:0 0 5px}.portfolio-head h2{margin:0}.portfolio-head #projects-overview-count{font-size:1rem;font-weight:750;border:1px solid var(--line);background:var(--bg-accent);border-radius:10px;padding:9px 12px;margin:0}
+.portfolio-evidence-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}.portfolio-evidence #projects-language-chart li{margin:0 0 8px;padding:0}.portfolio-evidence meter{width:100%;height:14px;accent-color:var(--brand)}.portfolio-evidence meter::-webkit-meter-bar{border:0;border-radius:5px;background:var(--line)}.portfolio-evidence meter::-webkit-meter-optimum-value{border-radius:5px;background:var(--brand)}.portfolio-evidence meter::-moz-meter-bar{border-radius:5px;background:var(--brand)}.portfolio-method{border:1px solid var(--line);background:var(--bg-accent);border-radius:12px;padding:13px;min-width:0}.portfolio-method p{display:flex;align-items:flex-start;gap:8px;line-height:1.55}.portfolio-num{font-weight:800;color:var(--brand);font-size:.8rem;flex-shrink:0}.portal-provenance{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}.portal-provenance summary{cursor:pointer;font-weight:650}.portal-provenance p{font-size:.8rem;overflow-wrap:anywhere}
+@media(max-width:700px){.portfolio-evidence-grid{grid-template-columns:1fr;gap:12px}}
+</style>
 </head>
 <body>
   <nav class="site-menu" aria-label="Main menu">
@@ -521,7 +526,20 @@
           <div id="lang-filters" class="chip-row" role="group" aria-label="Filter by language"></div>
         </div>
 
-        <section id="projects-overview" class="visual-roadmap" hidden aria-labelledby="projects-overview-title"><h2 id="projects-overview-title"></h2><p id="projects-overview-count"></p><ul id="projects-language-chart"></ul><p id="projects-overview-source"></p></section>
+        <section id="projects-overview" class="visual-roadmap portfolio-evidence" hidden aria-labelledby="projects-overview-title">
+          <div class="portfolio-head"><div><p class="guide-kicker">LIVE INDEX · 프로젝트 탐색</p><h2 id="projects-overview-title"></h2></div><p id="projects-overview-count"></p></div>
+          <div class="portfolio-evidence-grid">
+            <div><ul id="projects-language-chart"></ul></div>
+            <aside class="portfolio-method" aria-label="Chart interpretation / 차트 읽는 법">
+              <strong>읽는 법 / How to read</strong>
+              <p><span class="portfolio-num">01</span> 검색·언어 필터를 적용하면 막대가 바뀝니다. / Bars follow your filters.</p>
+              <p><span class="portfolio-num">02</span> 한 저장소는 대표 언어 1개로 집계합니다. / One primary language per repository.</p>
+              <p><span class="portfolio-num">03</span> 코드 줄 수나 전체 보유 저장소의 비율이 아닙니다. / Not lines of code or all owned repositories.</p>
+            </aside>
+          </div>
+          <p id="projects-overview-source"></p>
+          <details class="portal-provenance"><summary>데이터 범위 · Sources and coverage</summary><p><a href="./projects.json">번들 목록 / Bundled index</a> + <a href="https://api.github.com/users/leemgs/repos?per_page=100&amp;type=owner&amp;sort=updated">최근 업데이트 API / Recent repositories API</a>. 둘을 이름으로 합치고 Pages 활성 저장소를 표시합니다(대표 홈페이지 제외). API 장애 시 스냅샷만 표시될 수 있습니다. / Merge by repository name, include Pages projects except the main homepage; snapshot-only results are possible when the API is unavailable.</p></details>
+        </section>
         <div id="status" class="status" role="status">Loading published projects…</div>
         <div id="projects" class="project-grid" aria-live="polite"></div>
         <noscript><p class="status">JavaScript is required to retrieve the current project list. You can browse all repositories at <a href="https://github.com/leemgs?tab=repositories">GitHub</a>.</p></noscript>
