@@ -460,6 +460,10 @@
 @media(max-width:700px){.portfolio-evidence-grid{grid-template-columns:1fr;gap:12px}}
 .portfolio-sources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.portfolio-source{display:grid;gap:4px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg-accent);min-width:0}.portfolio-source b{font-size:.85rem;overflow-wrap:anywhere}.portfolio-source span{font-size:.78rem;font-weight:650}.portfolio-source small{font-size:.76rem;overflow-wrap:anywhere}.portfolio-source[data-state="unavailable"]{border-style:dashed}.portfolio-source[data-state="available"]{border-inline-start:4px solid var(--brand)}.portfolio-coverage-warning{font-size:.81rem;line-height:1.55;font-weight:650}
 @media(max-width:400px){.portfolio-sources{grid-template-columns:1fr}}
+.portfolio-freshness{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.portfolio-freshness h3{font-size:1rem;margin:0 0 8px}
+.fresh-bar{display:flex;height:22px;border-radius:7px;overflow:hidden;background:var(--line)}.fresh-bar span{display:flex;align-items:center;justify-content:center;min-width:3px;font-size:.75rem;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
+.fresh-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 0 0!important;font-size:.8rem}.fresh-legend li{display:flex;align-items:center;gap:6px;padding:0!important}.fresh-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.fresh-note{font-size:.8rem!important;margin:.5rem 0 0!important;overflow-wrap:anywhere}
 
 </style>
 </head>
@@ -541,6 +545,12 @@
               <p><span class="portfolio-num">02</span> 한 저장소는 대표 언어 1개로 집계합니다. / One primary language per repository.</p>
               <p><span class="portfolio-num">03</span> 코드 줄 수나 전체 보유 저장소의 비율이 아닙니다. / Not lines of code or all owned repositories.</p>
             </aside>
+          </div>
+          <div class="portfolio-freshness" id="projects-freshness" aria-labelledby="projects-freshness-title">
+            <h3 id="projects-freshness-title"></h3>
+            <div class="fresh-bar" id="projects-freshness-bar" role="img"></div>
+            <ul class="fresh-legend" id="projects-freshness-legend"></ul>
+            <p class="fresh-note" id="projects-freshness-note"></p>
           </div>
           <p id="projects-overview-source"></p>
           <details class="portal-provenance"><summary>데이터 범위 · Sources and coverage</summary><p><a href="./projects.json">번들 목록 / Bundled index</a> + <a href="https://api.github.com/users/leemgs/repos?per_page=100&amp;type=owner&amp;sort=updated">최근 업데이트 API / Recent repositories API</a>. 둘을 이름으로 합치고 Pages 활성 저장소를 표시합니다(대표 홈페이지 제외). API 장애 시 스냅샷만 표시될 수 있습니다. / Merge by repository name, include Pages projects except the main homepage; snapshot-only results are possible when the API is unavailable.</p></details>
@@ -811,9 +821,60 @@
         meter.setAttribute('aria-label',label.textContent);
         row.append(label,meter); chart.append(row);
       });
+      renderFreshness(visible, ko);
       document.querySelector('#projects-overview-source').textContent = ko
         ? '출처: 현재 로드된 projects.json 및 GitHub 저장소 API(가용 시). 검색·언어 필터 기준, 전체 저장소나 코드 비중이 아닌 프로젝트 수입니다.'
         : 'Source: loaded projects.json and GitHub repository API (when available). Counts reflect the current search/language filter, not all repositories or lines of code.';
+    }
+
+    // 최근 활동(마지막 푸시) 구간별 프로젝트 수 — 필터가 적용된 visible 목록의 pushed_at(없으면 updated_at)만 사용
+    function renderFreshness(visible, ko) {
+      const DAY = 86400000, now = Date.now();
+      const BUCKETS = [
+        { max: 7, ko: '7일 이내', en: '≤ 7 days', c: '#0f766e' },
+        { max: 30, ko: '8–30일', en: '8–30 days', c: '#0891b2' },
+        { max: 90, ko: '31–90일', en: '31–90 days', c: '#6366f1' },
+        { max: 365, ko: '91일–1년', en: '91 days–1 year', c: '#a16207' },
+        { max: Infinity, ko: '1년 초과', en: '> 1 year', c: '#64748b' }
+      ];
+      const counts = BUCKETS.map(() => 0); let unknown = 0; let newest = null;
+      visible.forEach(repo => {
+        if (repo._time == null) { unknown++; return; }
+        const age = Math.max(0, (now - repo._time) / DAY);
+        counts[BUCKETS.findIndex(b => age <= b.max)]++;
+        if (!newest || repo._time > newest._time) newest = repo;
+      });
+      const total = visible.length || 1;
+      const label = b => ko ? b.ko : b.en;
+      document.querySelector('#projects-freshness-title').textContent = ko ? '최근 활동 — 마지막 푸시 시점' : 'Recent activity — last push';
+      const bar = document.querySelector('#projects-freshness-bar');
+      bar.replaceChildren();
+      BUCKETS.forEach((b, i) => {
+        if (!counts[i]) return;
+        const seg = document.createElement('span');
+        seg.style.width = (counts[i] / total * 100).toFixed(2) + '%';
+        seg.style.background = b.c;
+        seg.title = label(b) + ': ' + counts[i];
+        if (counts[i] / total >= 0.08) seg.textContent = counts[i];
+        bar.append(seg);
+      });
+      bar.setAttribute('aria-label', (ko ? '마지막 푸시 구간별 프로젝트 수: ' : 'Projects by last push: ') +
+        BUCKETS.map((b, i) => label(b) + ' ' + counts[i]).join(', ') + (unknown ? (ko ? ', 미상 ' : ', unknown ') + unknown : ''));
+      const legend = document.querySelector('#projects-freshness-legend');
+      legend.replaceChildren();
+      BUCKETS.forEach((b, i) => {
+        const li = document.createElement('li');
+        const key = document.createElement('i'); key.style.background = b.c; key.setAttribute('aria-hidden', 'true');
+        li.append(key, label(b) + ' ' + counts[i]);
+        legend.append(li);
+      });
+      const fmt = t => new Date(t).toISOString().slice(0, 10);
+      document.querySelector('#projects-freshness-note').textContent = (ko
+        ? '산출: 현재 결과 ' + visible.length + '개의 pushed_at(없으면 updated_at), 열람 시점 기준. '
+        : 'Derived from pushed_at (or updated_at) of the ' + visible.length + ' visible projects, relative to now. ')
+        + (newest ? (ko ? '가장 최근: ' : 'Most recent: ') + newest.name + ' (' + fmt(newest._time) + ' UTC)' : '')
+        + (unknown ? (ko ? ' · 시각 미상 ' : ' · unknown time ') + unknown : '')
+        + (ko ? ' · 활동 시점일 뿐 품질·중요도를 뜻하지 않습니다.' : ' · Activity timing only, not quality or importance.');
     }
 
     function renderProjects() {
